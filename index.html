@@ -2,7 +2,7 @@
 <html lang="id">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
   <meta name="theme-color" content="#090b12">
   <meta name="description" content="ALLDEV — komunitas developer dan karya digital.">
   <title>ALLDEV — Developer Community</title>
@@ -14,7 +14,7 @@
     *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;min-height:100vh;font-family:"Plus Jakarta Sans",sans-serif;color:var(--text);background:var(--bg);overflow-x:hidden}
     body:before{content:"";position:fixed;inset:-20%;z-index:-2;background:radial-gradient(ellipse at 18% 18%,#23385e 0,transparent 38%),radial-gradient(ellipse at 82% 30%,#392b54 0,transparent 34%),radial-gradient(ellipse at 50% 90%,#172c40 0,transparent 38%);filter:blur(65px)}
     body:after{content:"";position:fixed;inset:0;z-index:-1;background:rgba(5,7,12,.48);backdrop-filter:blur(22px)}
-    button,input,textarea{font:inherit}button{cursor:pointer}.wrap{width:min(1060px,calc(100% - 32px));margin:auto}
+    button,input,textarea{font:inherit}button{cursor:pointer}html,body{touch-action:pan-x pan-y}*{-webkit-tap-highlight-color:transparent}.wrap{width:min(1060px,calc(100% - 32px));margin:auto}
     header{height:76px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid rgba(255,255,255,.08)}
     .brand{font-weight:800;letter-spacing:.18em;font-size:17px}.brand span{color:var(--blue)}.header-actions{display:flex;gap:9px}
     .btn{border:1px solid var(--line);background:rgba(255,255,255,.06);color:var(--text);padding:10px 15px;border-radius:12px;font-weight:700;font-size:12px;transition:.2s}
@@ -112,7 +112,7 @@
       <div class="field"><label>NAMA TAMPILAN</label><input id="profileName" maxlength="35"></div>
       <div class="field"><label>USERNAME</label><input id="profileUsername" maxlength="24" placeholder="lifx"></div>
       <div class="field"><label>DESKRIPSI</label><textarea id="profileBio" maxlength="180"></textarea></div>
-      <div class="field"><label>FOTO PROFIL</label><input id="profilePhoto" type="file" accept="image/png,image/jpeg,image/webp"><div class="hint">Gunakan foto JPG, PNG, atau WebP maksimal 3 MB.</div></div>
+      <div class="field"><label>FOTO PROFIL</label><input id="profilePhotoUrl" type="url" placeholder="https://contoh.com/foto.jpg"><div class="hint">Gunakan tautan gambar langsung. Foto tidak diunggah ke Firebase Storage.</div></div>
       <button class="btn primary" id="saveProfileBtn">Simpan profil</button><div class="status" id="profileStatus"></div>
     </div>
   </div>
@@ -124,7 +124,7 @@
       <div class="field"><label>USERNAME</label><input id="applyUsername" maxlength="24" placeholder="@username"></div>
       <div class="field"><label>DESKRIPSI / KEAHLIAN</label><textarea id="applyBio" maxlength="180" placeholder="Ceritakan tentang dirimu dan keahlianmu"></textarea></div>
       <div class="field"><label>LINK WEBSITE / PORTOFOLIO</label><input id="applyWebsite" type="url" placeholder="https://contoh.com"></div>
-      <div class="field"><label>FOTO PROFIL</label><input id="applyPhoto" type="file" accept="image/png,image/jpeg,image/webp"><div class="hint">Foto akan diunggah setelah formulir dikirim. Maksimal 3 MB.</div></div>
+      <div class="field"><label>FOTO PROFIL</label><input id="applyPhotoUrl" type="url" placeholder="https://contoh.com/foto.jpg"><div class="hint">Masukkan tautan gambar langsung dari layanan hosting gambar pilihanmu.</div></div>
       <button class="btn primary" id="submitApplicationBtn">Kirim pengajuan</button><div class="status" id="applyStatus"></div>
     </div>
   </div>
@@ -141,28 +141,28 @@
       SETUP WAJIB:
       1. Isi firebaseConfig dari Firebase Console > Project settings > Your apps.
       2. Isi ADMIN_EMAIL dengan email akun admin ALLDEV.
-      3. Aktifkan Authentication: Email/Password, Realtime Database, dan Storage.
+      3. Aktifkan Authentication: Email/Password dan Realtime Database. Firebase Storage tidak digunakan.
       4. Pasang Firebase Rules yang disediakan terpisah bersama file ini.
     */
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
     import { getAuth, onAuthStateChanged, createUserWithEmailAndPassword, signInWithEmailAndPassword, signOut } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
     import { getDatabase, ref, get, set, update, push, onValue, query, orderByChild, equalTo } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-database.js";
-    import { getStorage, ref as storageRef, uploadBytes, getDownloadURL } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-storage.js";
+    
 
     const firebaseConfig = {
-      apiKey: "ISI_API_KEY",
-      authDomain: "ISI_PROJECT_ID.firebaseapp.com",
-      databaseURL: "https://ISI_DATABASE_NAME-default-rtdb.asia-southeast1.firebasedatabase.app",
-      projectId: "ISI_PROJECT_ID",
-      storageBucket: "ISI_PROJECT_ID.appspot.com",
-      messagingSenderId: "ISI_MESSAGING_SENDER_ID",
-      appId: "ISI_APP_ID"
+      apiKey: "AIzaSyC-usCqwf0C2AO5dB7BLaU7uGqSWwKFRlo",
+      authDomain: "alldevhere.firebaseapp.com",
+      databaseURL: "https://console.firebase.google.com/u/1/project/alldevhere/database/alldevhere-default-rtdb/data/~2F?hl=id",
+      projectId: "alldevhere",
+      storageBucket: "alldevhere.firebasestorage.app",
+      messagingSenderId: "675008270500",
+      appId: "1:675008270500:web:ba59e22f7e0db890245631",
+      measurementId: "G-KX5SCZYS50"
     };
-    const ADMIN_EMAIL = "GANTI_DENGAN_EMAIL_ADMIN";
+    const ADMIN_EMAIL = "lifxcdz@gmail.com";
     const DEFAULT_PROFILE = { name:"LIFX", username:"lifx", role:"Admin & Developer", bio:"Membangun website dan pengalaman digital.", photoURL:"https://placehold.co/400x400/202a3b/ffffff?text=L" };
-    const MAX_PHOTO_BYTES = 3 * 1024 * 1024;
     const $ = id => document.getElementById(id);
-    const app = initializeApp(firebaseConfig), auth = getAuth(app), db = getDatabase(app), storage = getStorage(app);
+    const app = initializeApp(firebaseConfig), auth = getAuth(app), db = getDatabase(app);
     let currentUser = null, isAdmin = false, developers = [], profileData = {...DEFAULT_PROFILE}, expanded = false;
 
     const openModal = id => $(id).classList.add("open");
@@ -226,14 +226,12 @@
         $("pendingList").innerHTML=list.length?list.map(([id,a])=>`<div class="application"><div><strong>${escapeHTML(a.name)} · @${escapeHTML(a.username)}</strong><small>${escapeHTML(a.bio||"")}${a.website?" · "+escapeHTML(a.website):""}</small></div><div class="row"><button class="btn primary" data-approve="${escapeHTML(id)}">Setujui</button><button class="btn danger" data-reject="${escapeHTML(id)}">Tolak</button></div></div>`).join(""):'<div class="hint">Belum ada pengajuan yang menunggu persetujuan.</div>';
       },err=>setStatus("authStatus","Gagal memuat pengajuan: "+err.message,true));
     }
-    async function uploadPhoto(file,path){
-      if(!file)return "";
-      if(!["image/jpeg","image/png","image/webp"].includes(file.type))throw new Error("Format foto harus JPG, PNG, atau WebP.");
-      if(file.size>MAX_PHOTO_BYTES)throw new Error("Ukuran foto maksimal 3 MB.");
-      const target=storageRef(storage,path);
-      await uploadBytes(target,file,{contentType:file.type});
-      return await getDownloadURL(target);
+    function validatePhotoUrl(value){
+      const url=safeUrl(value);
+      if(!url)throw new Error("Masukkan URL foto yang valid dan diawali https:// atau http://.");
+      return url;
     }
+
     $("authBtn").addEventListener("click",async()=>{
       if(currentUser){if(confirm("Keluar dari akun ALLDEV?"))await signOut(auth)}
       else openModal("authModal");
@@ -257,6 +255,7 @@
       $("profileName").value=profileData.name||"";
       $("profileUsername").value=profileData.username||"";
       $("profileBio").value=profileData.bio||"";
+      $("profilePhotoUrl").value=profileData.photoURL||"";
       openModal("profileModal");
     });
     $("saveProfileBtn").addEventListener("click",async()=>{
@@ -264,9 +263,8 @@
       try{
         const name=$("profileName").value.trim(),username=cleanUsername($("profileUsername").value),bio=$("profileBio").value.trim();
         if(!name||!username)throw new Error("Nama dan username wajib diisi.");
-        let photoURL=profileData.photoURL;
-        const file=$("profilePhoto").files[0];
-        if(file)photoURL=await uploadPhoto(file,`allDev/mainProfile/${Date.now()}_${file.name}`);
+        const photoInput=$("profilePhotoUrl").value.trim();
+        const photoURL=photoInput?validatePhotoUrl(photoInput):profileData.photoURL;
         const next={name,username,bio,photoURL,role:"Admin & Developer",updatedAt:Date.now()};
         await set(ref(db,"allDev/mainProfile"),next);
         profileData={...DEFAULT_PROFILE,...next};renderProfile();closeModal("profileModal");
@@ -274,7 +272,7 @@
     });
     $("applyBtn").addEventListener("click",()=>{
       if(!currentUser){openModal("authModal");setStatus("authStatus","Masuk atau buat akun terlebih dahulu.");return}
-      $("applyName").value="";$("applyUsername").value="";$("applyBio").value="";$("applyWebsite").value="";$("applyPhoto").value="";
+      $("applyName").value="";$("applyUsername").value="";$("applyBio").value="";$("applyWebsite").value="";$("applyPhotoUrl").value="";
       openModal("applyModal");
     });
     $("submitApplicationBtn").addEventListener("click",async()=>{
@@ -285,9 +283,7 @@
         if($("applyWebsite").value.trim()&&!website)throw new Error("Link website harus diawali http:// atau https://.");
         const existing=await get(ref(db,`allDev/applications/${currentUser.uid}`));
         if(existing.exists()&&existing.val().status==="pending")throw new Error("Pengajuan kamu masih menunggu persetujuan admin.");
-        const file=$("applyPhoto").files[0];
-        if(!file)throw new Error("Tambahkan foto profil terlebih dahulu.");
-        const photoURL=await uploadPhoto(file,`allDev/applications/${currentUser.uid}/${Date.now()}_${file.name}`);
+        const photoURL=validatePhotoUrl($("applyPhotoUrl").value.trim());
         await set(ref(db,`allDev/applications/${currentUser.uid}`),{uid:currentUser.uid,email:currentUser.email||"",name,username,bio,website,photoURL,status:"pending",createdAt:Date.now()});
         setStatus("applyStatus","Pengajuan terkirim. Tunggu persetujuan admin.");
         setTimeout(()=>closeModal("applyModal"),1300);
@@ -333,8 +329,8 @@
 
     async function start(){
       try{
-        if(firebaseConfig.apiKey==="ISI_API_KEY"||firebaseConfig.projectId==="ISI_PROJECT_ID"){
-          $("developerGrid").innerHTML='<div class="empty-state">Hubungkan Firebase terlebih dahulu dengan mengisi konfigurasi di dalam file HTML. Tampilan website sudah siap.</div>';
+        if(firebaseConfig.apiKey==="ISI_API_KEY"||firebaseConfig.projectId==="ISI_PROJECT_ID"||firebaseConfig.databaseURL.startsWith("ISI_")){
+          $("developerGrid").innerHTML='<div class="empty-state">Isi databaseURL dari Firebase Realtime Database agar profil dan rating tersinkronisasi.</div>';
           return;
         }
         await loadMainProfile();
