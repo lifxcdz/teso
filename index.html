@@ -1,0 +1,350 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#090b12">
+  <meta name="description" content="ALLDEV — komunitas developer dan karya digital.">
+  <title>ALLDEV — Developer Community</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{color-scheme:dark;--bg:#090b12;--panel:rgba(20,24,35,.76);--line:rgba(255,255,255,.14);--muted:#9ba4b5;--text:#f5f7fb;--blue:#82aaff;--danger:#ff7373;--good:#78d6a2}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;min-height:100vh;font-family:"Plus Jakarta Sans",sans-serif;color:var(--text);background:var(--bg);overflow-x:hidden}
+    body:before{content:"";position:fixed;inset:-20%;z-index:-2;background:radial-gradient(ellipse at 18% 18%,#23385e 0,transparent 38%),radial-gradient(ellipse at 82% 30%,#392b54 0,transparent 34%),radial-gradient(ellipse at 50% 90%,#172c40 0,transparent 38%);filter:blur(65px)}
+    body:after{content:"";position:fixed;inset:0;z-index:-1;background:rgba(5,7,12,.48);backdrop-filter:blur(22px)}
+    button,input,textarea{font:inherit}button{cursor:pointer}.wrap{width:min(1060px,calc(100% - 32px));margin:auto}
+    header{height:76px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid rgba(255,255,255,.08)}
+    .brand{font-weight:800;letter-spacing:.18em;font-size:17px}.brand span{color:var(--blue)}.header-actions{display:flex;gap:9px}
+    .btn{border:1px solid var(--line);background:rgba(255,255,255,.06);color:var(--text);padding:10px 15px;border-radius:12px;font-weight:700;font-size:12px;transition:.2s}
+    .btn:hover{background:rgba(255,255,255,.12);transform:translateY(-1px)}.btn.primary{background:#dce8ff;color:#101827;border-color:#dce8ff}.btn.danger{border-color:rgba(255,115,115,.35);color:#ffaaaa}
+    .hero{text-align:center;padding:58px 0 30px}.eyebrow{font-size:10px;letter-spacing:.24em;color:#b4c9f5;font-weight:800}.hero h1{font-size:clamp(30px,6vw,48px);letter-spacing:-.055em;margin:12px 0 8px}.hero p{color:var(--muted);font-size:13px;margin:0}
+    .profile-stage{position:relative;display:flex;align-items:center;justify-content:center;min-height:230px;margin:24px auto 0;max-width:580px}
+    .side-slot{position:absolute;top:50%;width:148px;height:148px;transform:translateY(-50%);border:1px solid rgba(255,255,255,.72);border-radius:50%;display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,.035);color:white;z-index:1;overflow:hidden}
+    .side-slot.left{left:calc(50% - 190px)}.side-slot.right{right:calc(50% - 190px)}.side-slot .plus{font-size:32px;font-weight:300;line-height:1}.side-slot small{display:block;color:#aeb6c5;font-size:9px;margin-top:5px}
+    .side-slot img{width:100%;height:100%;object-fit:cover;display:none}.side-slot.filled img{display:block}.side-slot.filled .empty{display:none}
+    .main-avatar{width:184px;height:184px;border-radius:50%;object-fit:cover;border:3px solid rgba(255,255,255,.92);background:#202a3b;position:relative;z-index:2;box-shadow:0 18px 70px #0009}
+    .profile-meta{text-align:center;margin-top:4px}.handle{font-size:23px;font-weight:800;letter-spacing:-.04em}.role{font-size:11px;color:#b5c5e4;margin-top:4px}.bio{max-width:490px;margin:12px auto 0;color:#b0b8c8;font-size:12px;line-height:1.8}
+    .section{margin:42px 0}.section-head{display:flex;justify-content:space-between;align-items:end;gap:14px;margin-bottom:16px}.section h2{font-size:17px;margin:0;letter-spacing:-.03em}.section-head p{font-size:11px;color:var(--muted);margin:5px 0 0}
+    .panel{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:20px;backdrop-filter:blur(22px);box-shadow:0 18px 60px #0002}
+    .project-list{display:grid;grid-template-columns:repeat(3,1fr);gap:11px}.project{display:flex;align-items:center;gap:12px;padding:15px;border:1px solid var(--line);border-radius:14px;background:rgba(255,255,255,.035);color:var(--text);text-decoration:none;min-width:0}.project-icon{width:36px;height:36px;display:grid;place-items:center;border-radius:11px;background:rgba(130,170,255,.13);color:#b9d0ff;flex:none}.project strong{font-size:11px;display:block;overflow-wrap:anywhere}.project small{font-size:9px;color:var(--muted)}
+    .dev-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}.dev-card{min-width:0;text-align:center;padding:14px 8px;border:1px solid var(--line);border-radius:15px;background:rgba(255,255,255,.035)}.dev-card img{width:58px;height:58px;border-radius:50%;object-fit:cover;border:1px solid #ffffff88;background:#283246}.dev-card strong{display:block;font-size:10px;margin-top:8px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.dev-card small{color:var(--muted);font-size:9px}.rating{margin-top:7px;color:#ffd477;font-size:11px;letter-spacing:1px}.rating button{background:none;border:0;color:#ffd477;padding:1px;font-size:16px}.empty-state{grid-column:1/-1;text-align:center;color:var(--muted);font-size:11px;padding:26px}
+    .join-panel{display:flex;align-items:center;justify-content:space-between;gap:20px}.join-panel h2{margin:0 0 6px}.join-panel p{color:var(--muted);font-size:11px;line-height:1.7;margin:0}
+    footer{text-align:center;color:#788294;font-size:10px;padding:30px 0 42px}
+    .modal{position:fixed;inset:0;background:#02040acc;backdrop-filter:blur(12px);display:none;align-items:center;justify-content:center;padding:18px;z-index:20}.modal.open{display:flex}.modal-box{width:min(510px,100%);max-height:90vh;overflow:auto;background:#121824;border:1px solid var(--line);border-radius:20px;padding:22px;box-shadow:0 24px 90px #0009}.modal-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px}.modal-top h3{font-size:17px;margin:0}.close{border:0;background:none;color:#b7c0d0;font-size:24px}
+    .field{display:grid;gap:6px;margin:12px 0}.field label{font-size:10px;color:#bdc6d6;font-weight:700}.field input,.field textarea{width:100%;border:1px solid var(--line);border-radius:11px;background:#0b101a;color:white;padding:12px;outline:none;font-size:12px}.field input:focus,.field textarea:focus{border-color:#91b4ff}.field textarea{min-height:82px;resize:vertical}.hint{font-size:10px;color:var(--muted);line-height:1.6}.row{display:flex;gap:9px;flex-wrap:wrap}.row>*{flex:1}.notice{font-size:11px;color:var(--muted);line-height:1.7;margin:10px 0}.status{font-size:11px;margin-top:10px;min-height:16px;color:var(--blue)}.admin-only{display:none}.admin-on .admin-only{display:inline-flex}.admin-box{display:none;margin-top:14px}.admin-on .admin-box{display:block}.admin-list{display:grid;gap:8px;margin-top:10px}.application{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px;border:1px solid var(--line);border-radius:12px}.application strong{font-size:11px}.application small{display:block;color:var(--muted);font-size:9px;margin-top:3px}.application .btn{padding:7px 9px;font-size:10px}
+    @media(max-width:650px){header{height:64px}.hero{padding-top:42px}.profile-stage{min-height:190px}.main-avatar{width:150px;height:150px}.side-slot{width:116px;height:116px}.side-slot.left{left:calc(50% - 142px)}.side-slot.right{right:calc(50% - 142px)}.project-list{grid-template-columns:1fr}.dev-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.join-panel{align-items:flex-start;flex-direction:column}.section{margin:32px 0}.panel{padding:15px}}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="brand">ALL<span>DEV</span></div>
+      <div class="header-actions">
+        <button class="btn" id="authBtn">Masuk</button>
+        <button class="btn primary" id="editProfileBtn" hidden>Edit profil</button>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="eyebrow">DEVELOPER COMMUNITY</div>
+        <h1>Build something meaningful.</h1>
+        <p>Tempat para developer memperkenalkan diri dan karya mereka.</p>
+        <div class="profile-stage">
+          <div class="side-slot left" id="leftSlot"><div class="empty"><div class="plus">+</div><small>DEVELOPER SLOT</small></div><img alt="Developer kiri"></div>
+          <img class="main-avatar" id="mainAvatar" src="https://placehold.co/400x400/202a3b/ffffff?text=L" alt="Foto profil developer">
+          <div class="side-slot right" id="rightSlot"><div class="empty"><div class="plus">+</div><small>DEVELOPER SLOT</small></div><img alt="Developer kanan"></div>
+        </div>
+        <div class="profile-meta">
+          <div class="handle" id="mainHandle">@lifx</div>
+          <div class="role" id="mainRole">Admin &amp; Developer</div>
+          <p class="bio" id="mainBio">Membangun website dan pengalaman digital.</p>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="section-head"><div><h2>Website &amp; Projects</h2><p>Karya yang dibuat oleh @lifx</p></div></div>
+        <div class="project-list">
+          <a class="project" href="https://pushfiles.vercel.app" target="_blank" rel="noopener"><span class="project-icon">↗</span><span><strong>pushfiles.vercel.app</strong><small>Website project</small></span></a>
+          <a class="project" href="https://ruang-obrol.my.id" target="_blank" rel="noopener"><span class="project-icon">↗</span><span><strong>ruang-obrol.my.id</strong><small>Website project</small></span></a>
+          <a class="project" href="https://cekugcroblox.vercel.app" target="_blank" rel="noopener"><span class="project-icon">↗</span><span><strong>cekugcroblox.vercel.app</strong><small>Website project</small></span></a>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="section-head"><div><h2>Developers</h2><p>Kenali orang-orang di balik berbagai karya.</p></div><button class="btn" id="viewAllBtn" hidden>Lihat developer lainnya</button></div>
+        <div class="dev-grid" id="developerGrid"><div class="empty-state">Memuat daftar developer…</div></div>
+      </section>
+
+      <section class="section">
+        <div class="panel join-panel">
+          <div><h2>Gabung bersama ALLDEV</h2><p>Punya website atau proyek sendiri? Kirim data developer dan tunggu persetujuan admin.</p></div>
+          <button class="btn primary" id="applyBtn">Ajukan bergabung&nbsp; +</button>
+        </div>
+      </section>
+
+      <section class="section admin-box" id="adminBox">
+        <div class="panel">
+          <div class="section-head"><div><h2>Admin dashboard</h2><p>Kelola pengajuan developer ALLDEV.</p></div><span class="eyebrow">ADMIN</span></div>
+          <div id="pendingList" class="admin-list"><div class="hint">Memuat pengajuan…</div></div>
+        </div>
+      </section>
+    </main>
+    <footer>© <span id="year"></span> ALLDEV · Built by @lifx</footer>
+  </div>
+
+  <div class="modal" id="authModal">
+    <div class="modal-box">
+      <div class="modal-top"><h3 id="authTitle">Masuk / Daftar</h3><button class="close" data-close="authModal">×</button></div>
+      <div class="field"><label>EMAIL</label><input id="authEmail" type="email" autocomplete="email" placeholder="nama@email.com"></div>
+      <div class="field"><label>PASSWORD</label><input id="authPassword" type="password" autocomplete="current-password" placeholder="Minimal 6 karakter"></div>
+      <div class="row"><button class="btn primary" id="loginBtn">Masuk</button><button class="btn" id="registerBtn">Buat akun</button></div>
+      <div class="status" id="authStatus"></div>
+      <p class="hint">Akun diperlukan untuk mengajukan profil dan memberi rating. Gunakan email yang dapat kamu akses.</p>
+    </div>
+  </div>
+
+  <div class="modal" id="profileModal">
+    <div class="modal-box">
+      <div class="modal-top"><h3>Edit profil utama</h3><button class="close" data-close="profileModal">×</button></div>
+      <div class="field"><label>NAMA TAMPILAN</label><input id="profileName" maxlength="35"></div>
+      <div class="field"><label>USERNAME</label><input id="profileUsername" maxlength="24" placeholder="lifx"></div>
+      <div class="field"><label>DESKRIPSI</label><textarea id="profileBio" maxlength="180"></textarea></div>
+      <div class="field"><label>FOTO PROFIL</label><input id="profilePhoto" type="file" accept="image/png,image/jpeg,image/webp"><div class="hint">Gunakan foto JPG, PNG, atau WebP maksimal 3 MB.</div></div>
+      <button class="btn primary" id="saveProfileBtn">Simpan profil</button><div class="status" id="profileStatus"></div>
+    </div>
+  </div>
+
+  <div class="modal" id="applyModal">
+    <div class="modal-box">
+      <div class="modal-top"><h3>Formulir developer</h3><button class="close" data-close="applyModal">×</button></div>
+      <div class="field"><label>NAMA</label><input id="applyName" maxlength="35" placeholder="Nama kamu"></div>
+      <div class="field"><label>USERNAME</label><input id="applyUsername" maxlength="24" placeholder="@username"></div>
+      <div class="field"><label>DESKRIPSI / KEAHLIAN</label><textarea id="applyBio" maxlength="180" placeholder="Ceritakan tentang dirimu dan keahlianmu"></textarea></div>
+      <div class="field"><label>LINK WEBSITE / PORTOFOLIO</label><input id="applyWebsite" type="url" placeholder="https://contoh.com"></div>
+      <div class="field"><label>FOTO PROFIL</label><input id="applyPhoto" type="file" accept="image/png,image/jpeg,image/webp"><div class="hint">Foto akan diunggah setelah formulir dikirim. Maksimal 3 MB.</div></div>
+      <button class="btn primary" id="submitApplicationBtn">Kirim pengajuan</button><div class="status" id="applyStatus"></div>
+    </div>
+  </div>
+
+  <div class="modal" id="allModal">
+    <div class="modal-box">
+      <div class="modal-top"><h3>Semua developer</h3><button class="close" data-close="allModal">×</button></div>
+      <div class="dev-grid" id="allDeveloperGrid"></div>
+    </div>
+  </div>
+
+  <script type="module">
+    /*
+      SETUP WAJIB:
+      1. Isi firebaseConfig dari Firebase Console > Project settings > Your apps.
+      2. Isi ADMIN_EMAIL dengan email akun admin ALLDEV.
+      3. Aktifkan Authentication: Email/Password, Realtime Database, dan Storage.
+      4. Pasang Firebase Rules yang disediakan terpisah bersama file ini.
+    */
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+    import { getAuth, onAuthStateChanged, createUserWithEmailAndPassword, signInWithEmailAndPassword, signOut } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+    import { getDatabase, ref, get, set, update, push, onValue, query, orderByChild, equalTo } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-database.js";
+    import { getStorage, ref as storageRef, uploadBytes, getDownloadURL } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-storage.js";
+
+    const firebaseConfig = {
+      apiKey: "ISI_API_KEY",
+      authDomain: "ISI_PROJECT_ID.firebaseapp.com",
+      databaseURL: "https://ISI_DATABASE_NAME-default-rtdb.asia-southeast1.firebasedatabase.app",
+      projectId: "ISI_PROJECT_ID",
+      storageBucket: "ISI_PROJECT_ID.appspot.com",
+      messagingSenderId: "ISI_MESSAGING_SENDER_ID",
+      appId: "ISI_APP_ID"
+    };
+    const ADMIN_EMAIL = "GANTI_DENGAN_EMAIL_ADMIN";
+    const DEFAULT_PROFILE = { name:"LIFX", username:"lifx", role:"Admin & Developer", bio:"Membangun website dan pengalaman digital.", photoURL:"https://placehold.co/400x400/202a3b/ffffff?text=L" };
+    const MAX_PHOTO_BYTES = 3 * 1024 * 1024;
+    const $ = id => document.getElementById(id);
+    const app = initializeApp(firebaseConfig), auth = getAuth(app), db = getDatabase(app), storage = getStorage(app);
+    let currentUser = null, isAdmin = false, developers = [], profileData = {...DEFAULT_PROFILE}, expanded = false;
+
+    const openModal = id => $(id).classList.add("open");
+    const closeModal = id => $(id).classList.remove("open");
+    document.querySelectorAll("[data-close]").forEach(b => b.addEventListener("click",()=>closeModal(b.dataset.close)));
+    document.querySelectorAll(".modal").forEach(m=>m.addEventListener("click",e=>{if(e.target===m)closeModal(m.id)}));
+    $("year").textContent = new Date().getFullYear();
+
+    function setStatus(id,msg,error=false){$(id).textContent=msg;$(id).style.color=error?"#ff9999":"#91b4ff"}
+    function cleanUsername(v){return v.trim().replace(/^@+/,"").replace(/[^a-zA-Z0-9_.-]/g,"").slice(0,24)}
+    function safeUrl(v){try{const u=new URL(v);return ["http:","https:"].includes(u.protocol)?u.href:""}catch{return ""}}
+    function escapeHTML(v=""){return String(v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+    function avatarMarkup(url,name){return `<img src="${escapeHTML(url||"https://placehold.co/120x120/202a3b/ffffff?text=?")}" alt="Foto ${escapeHTML(name)}" loading="lazy" onerror="this.src='https://placehold.co/120x120/202a3b/ffffff?text=?'">`}
+    function renderProfile(){
+      $("mainAvatar").src=profileData.photoURL||DEFAULT_PROFILE.photoURL;
+      $("mainHandle").textContent="@"+(profileData.username||"lifx");
+      $("mainRole").textContent=profileData.role||"Admin & Developer";
+      $("mainBio").textContent=profileData.bio||"";
+      const featured=developers.filter(d=>d.status==="approved").slice(0,2);
+      [["leftSlot",featured[0]],["rightSlot",featured[1]]].forEach(([id,d])=>{
+        const el=$(id);el.classList.toggle("filled",!!d);
+        if(d){el.querySelector("img").src=d.photoURL||"";el.querySelector("img").alt=d.name||"Developer"}
+      });
+    }
+    function cardHTML(d){
+      const rating=Number(d.ratingAverage||0), count=Number(d.ratingCount||0);
+      return `<article class="dev-card">${avatarMarkup(d.photoURL,d.name)}<strong>${escapeHTML(d.name||"Developer")}</strong><small>@${escapeHTML(d.username||"developer")}</small><div class="rating" aria-label="Rating ${rating.toFixed(1)} dari 5">★ ${rating?rating.toFixed(1):"Baru"} <span style="color:#8e98a9">(${count})</span></div><div class="rating-controls" data-dev="${escapeHTML(d.uid)}">${[1,2,3,4,5].map(n=>`<button type="button" data-rate="${n}" title="Beri ${n} bintang" aria-label="Beri ${n} bintang">☆</button>`).join("")}</div>${d.website?`<a class="hint" href="${escapeHTML(d.website)}" target="_blank" rel="noopener">Lihat website ↗</a>`:""}</article>`;
+    }
+    function renderDevelopers(){
+      const approved=developers.filter(d=>d.status==="approved");
+      const visible=expanded?approved:approved.slice(0,5);
+      $("developerGrid").innerHTML=visible.length?visible.map(cardHTML).join(""):'<div class="empty-state">Belum ada developer lain. Jadilah yang pertama bergabung.</div>';
+      $("viewAllBtn").hidden=approved.length<=5;
+      $("viewAllBtn").textContent=expanded?"Tampilkan lebih sedikit":"Lihat developer lainnya";
+      $("allDeveloperGrid").innerHTML=approved.length?approved.map(cardHTML).join(""):'<div class="empty-state">Belum ada developer lain.</div>';
+    }
+    function refreshAdminUI(){
+      document.body.classList.toggle("admin-on",isAdmin);
+      $("editProfileBtn").hidden=!isAdmin;
+      $("authBtn").textContent=currentUser?(currentUser.email||"Akun")+" · Keluar":"Masuk";
+      $("adminBox").style.display=isAdmin?"block":"none";
+    }
+    async function loadMainProfile(){
+      const snap=await get(ref(db,"allDev/mainProfile"));
+      profileData=snap.exists()?{...DEFAULT_PROFILE,...snap.val()}:DEFAULT_PROFILE;
+      renderProfile();
+    }
+    function listenDevelopers(){
+      onValue(ref(db,"allDev/developers"),snap=>{
+        const data=snap.val()||{};
+        developers=Object.entries(data).map(([uid,d])=>({uid,...d}));
+        developers.sort((a,b)=>(b.createdAt||0)-(a.createdAt||0));
+        renderDevelopers();
+        if(isAdmin)listenPending();
+        renderProfile();
+      },err=>console.error("Developer listener:",err));
+    }
+    function listenPending(){
+      onValue(query(ref(db,"allDev/applications"),orderByChild("status"),equalTo("pending")),snap=>{
+        const list=Object.entries(snap.val()||{});
+        $("pendingList").innerHTML=list.length?list.map(([id,a])=>`<div class="application"><div><strong>${escapeHTML(a.name)} · @${escapeHTML(a.username)}</strong><small>${escapeHTML(a.bio||"")}${a.website?" · "+escapeHTML(a.website):""}</small></div><div class="row"><button class="btn primary" data-approve="${escapeHTML(id)}">Setujui</button><button class="btn danger" data-reject="${escapeHTML(id)}">Tolak</button></div></div>`).join(""):'<div class="hint">Belum ada pengajuan yang menunggu persetujuan.</div>';
+      },err=>setStatus("authStatus","Gagal memuat pengajuan: "+err.message,true));
+    }
+    async function uploadPhoto(file,path){
+      if(!file)return "";
+      if(!["image/jpeg","image/png","image/webp"].includes(file.type))throw new Error("Format foto harus JPG, PNG, atau WebP.");
+      if(file.size>MAX_PHOTO_BYTES)throw new Error("Ukuran foto maksimal 3 MB.");
+      const target=storageRef(storage,path);
+      await uploadBytes(target,file,{contentType:file.type});
+      return await getDownloadURL(target);
+    }
+    $("authBtn").addEventListener("click",async()=>{
+      if(currentUser){if(confirm("Keluar dari akun ALLDEV?"))await signOut(auth)}
+      else openModal("authModal");
+    });
+    $("loginBtn").addEventListener("click",async()=>{
+      try{await signInWithEmailAndPassword(auth,$("authEmail").value.trim(),$("authPassword").value);closeModal("authModal");setStatus("authStatus","")}
+      catch(e){setStatus("authStatus",e.message,true)}
+    });
+    $("registerBtn").addEventListener("click",async()=>{
+      try{await createUserWithEmailAndPassword(auth,$("authEmail").value.trim(),$("authPassword").value);closeModal("authModal")}
+      catch(e){setStatus("authStatus",e.message,true)}
+    });
+    onAuthStateChanged(auth,async user=>{
+      currentUser=user;
+      isAdmin=!!user&&!!user.email&&user.email.toLowerCase()===ADMIN_EMAIL.toLowerCase()&&!ADMIN_EMAIL.startsWith("GANTI_");
+      refreshAdminUI();
+      if(isAdmin)listenPending();
+    });
+    $("editProfileBtn").addEventListener("click",()=>{
+      if(!isAdmin)return;
+      $("profileName").value=profileData.name||"";
+      $("profileUsername").value=profileData.username||"";
+      $("profileBio").value=profileData.bio||"";
+      openModal("profileModal");
+    });
+    $("saveProfileBtn").addEventListener("click",async()=>{
+      if(!isAdmin){setStatus("profileStatus","Hanya admin yang dapat mengubah profil utama.",true);return}
+      try{
+        const name=$("profileName").value.trim(),username=cleanUsername($("profileUsername").value),bio=$("profileBio").value.trim();
+        if(!name||!username)throw new Error("Nama dan username wajib diisi.");
+        let photoURL=profileData.photoURL;
+        const file=$("profilePhoto").files[0];
+        if(file)photoURL=await uploadPhoto(file,`allDev/mainProfile/${Date.now()}_${file.name}`);
+        const next={name,username,bio,photoURL,role:"Admin & Developer",updatedAt:Date.now()};
+        await set(ref(db,"allDev/mainProfile"),next);
+        profileData={...DEFAULT_PROFILE,...next};renderProfile();closeModal("profileModal");
+      }catch(e){setStatus("profileStatus",e.message,true)}
+    });
+    $("applyBtn").addEventListener("click",()=>{
+      if(!currentUser){openModal("authModal");setStatus("authStatus","Masuk atau buat akun terlebih dahulu.");return}
+      $("applyName").value="";$("applyUsername").value="";$("applyBio").value="";$("applyWebsite").value="";$("applyPhoto").value="";
+      openModal("applyModal");
+    });
+    $("submitApplicationBtn").addEventListener("click",async()=>{
+      try{
+        if(!currentUser)throw new Error("Silakan masuk terlebih dahulu.");
+        const name=$("applyName").value.trim(),username=cleanUsername($("applyUsername").value),bio=$("applyBio").value.trim(),website=safeUrl($("applyWebsite").value.trim());
+        if(!name||!username||!bio)throw new Error("Nama, username, dan deskripsi wajib diisi.");
+        if($("applyWebsite").value.trim()&&!website)throw new Error("Link website harus diawali http:// atau https://.");
+        const existing=await get(ref(db,`allDev/applications/${currentUser.uid}`));
+        if(existing.exists()&&existing.val().status==="pending")throw new Error("Pengajuan kamu masih menunggu persetujuan admin.");
+        const file=$("applyPhoto").files[0];
+        if(!file)throw new Error("Tambahkan foto profil terlebih dahulu.");
+        const photoURL=await uploadPhoto(file,`allDev/applications/${currentUser.uid}/${Date.now()}_${file.name}`);
+        await set(ref(db,`allDev/applications/${currentUser.uid}`),{uid:currentUser.uid,email:currentUser.email||"",name,username,bio,website,photoURL,status:"pending",createdAt:Date.now()});
+        setStatus("applyStatus","Pengajuan terkirim. Tunggu persetujuan admin.");
+        setTimeout(()=>closeModal("applyModal"),1300);
+      }catch(e){setStatus("applyStatus",e.message,true)}
+    });
+    document.addEventListener("click",async e=>{
+      const approve=e.target.closest("[data-approve]"),reject=e.target.closest("[data-reject]"),rate=e.target.closest("[data-rate]");
+      try{
+        if(approve&&isAdmin){
+          const uid=approve.dataset.approve,snap=await get(ref(db,`allDev/applications/${uid}`));
+          if(!snap.exists())throw new Error("Pengajuan tidak ditemukan.");
+          const a=snap.val();
+          await update(ref(db),{
+            [`allDev/developers/${uid}`]:{uid,name:a.name,username:a.username,bio:a.bio,website:a.website||"",photoURL:a.photoURL,status:"approved",createdAt:a.createdAt||Date.now(),approvedAt:Date.now(),ratingTotal:0,ratingCount:0,ratingAverage:0},
+            [`allDev/applications/${uid}/status`]:"approved"
+          });
+        }
+        if(reject&&isAdmin)await update(ref(db,`allDev/applications/${reject.dataset.reject}`),{status:"rejected",reviewedAt:Date.now()});
+        if(rate){
+          if(!currentUser){openModal("authModal");setStatus("authStatus","Masuk untuk memberi rating.");return}
+          const uid=rate.closest("[data-dev]").dataset.dev;
+          if(uid===currentUser.uid)throw new Error("Kamu tidak dapat memberi rating pada profil sendiri.");
+          const score=Number(rate.dataset.rate);
+          const old=await get(ref(db,`allDev/ratings/${uid}/${currentUser.uid}`));
+          const prev=old.exists()?Number(old.val().score):0;
+          const devSnap=await get(ref(db,`allDev/developers/${uid}`));
+          if(!devSnap.exists())throw new Error("Developer tidak ditemukan.");
+          const d=devSnap.val(),count=Number(d.ratingCount||0),total=Number(d.ratingTotal||0);
+          const nextCount=prev?count:count+1,nextTotal=total-prev+score;
+          await update(ref(db),{
+            [`allDev/ratings/${uid}/${currentUser.uid}`]:{score,updatedAt:Date.now()},
+            [`allDev/developers/${uid}/ratingTotal`]:nextTotal,
+            [`allDev/developers/${uid}/ratingCount`]:nextCount,
+            [`allDev/developers/${uid}/ratingAverage`]:nextTotal/nextCount
+          });
+        }
+      }catch(err){alert(err.message)}
+    });
+    $("viewAllBtn").addEventListener("click",()=>{
+      expanded=!expanded;renderDevelopers();
+      if(expanded)openModal("allModal");
+    });
+
+    async function start(){
+      try{
+        if(firebaseConfig.apiKey==="ISI_API_KEY"||firebaseConfig.projectId==="ISI_PROJECT_ID"){
+          $("developerGrid").innerHTML='<div class="empty-state">Hubungkan Firebase terlebih dahulu dengan mengisi konfigurasi di dalam file HTML. Tampilan website sudah siap.</div>';
+          return;
+        }
+        await loadMainProfile();
+        listenDevelopers();
+      }catch(e){
+        console.error(e);
+        $("developerGrid").innerHTML='<div class="empty-state">Tidak dapat terhubung ke Firebase. Periksa konfigurasi dan Rules database.</div>';
+      }
+    }
+    start();
+  </script>
+</body>
+</html>
